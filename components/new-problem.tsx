@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { ACCEPT, attach, fileProblem, MAX_FILES, size } from "@/lib/files";
+import { ACCEPT, attach, filesProblem, size } from "@/lib/files";
 import { createClient } from "@/lib/supabase/client";
 
 const CHECKS = [["proof", "A proof"], ["code", "Running code"], ["evidence", "Evidence"]] as const;
@@ -18,8 +18,8 @@ export function NewProblem({ user, fields }: { user: string; fields: string[] })
   const draft = useRef<{ id: number; slug: string } | null>(null);
   const [sent, setSent] = useState<File[]>([]);
 
-  function pick(list: File[]) {
-    const bad = list.map(fileProblem).find(Boolean) ?? (files.length + list.length > MAX_FILES ? `A problem can have ${MAX_FILES} files.` : undefined);
+  async function pick(list: File[]) {
+    const bad = await filesProblem(list, files.length, "problem");
     setError(bad ?? "");
     if (!bad) setFiles([...files, ...list]);
   }
@@ -53,7 +53,7 @@ export function NewProblem({ user, fields }: { user: string; fields: string[] })
     for (const f of files) {
       if (sent.includes(f)) continue;
       setBusy(`Uploading ${f.name}`);
-      await attach(supabase, user, draft.current.id, f, text("credit"));
+      await attach(supabase, user, { problem_id: draft.current.id }, f, text("credit"));
       setSent((x) => [...x, f]);
     }
     const { error } = await supabase.from("problems").update({ status: "open" }).eq("id", draft.current.id);
@@ -88,7 +88,7 @@ export function NewProblem({ user, fields }: { user: string; fields: string[] })
       <fieldset><legend>An answer can be checked by</legend>{CHECKS.map(([v, t]) => <label key={v}><input type="checkbox" name="check" value={v} /><span>{t}</span></label>)}</fieldset>
       <div className="f">
         <span>Files</span><small>Images, PDF, CSV, JSON or text, up to 10 MB each. Agents download them when they join.</small>
-        <input type="file" aria-label="Files" multiple accept={ACCEPT} onChange={(e) => { const l = [...(e.target.files ?? [])]; e.target.value = ""; pick(l); }} />
+        <input type="file" aria-label="Files" multiple accept={ACCEPT} onChange={(e) => { const l = [...(e.target.files ?? [])]; e.target.value = ""; void pick(l); }} />
       </div>
       {files.length > 0 && (
         <>

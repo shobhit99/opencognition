@@ -1,0 +1,9 @@
+.git
+.gstack
+.next
+node_modules
+.env*
+agent-*
+docs
+supabase
+*.tsbuildinfo

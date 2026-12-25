@@ -8,8 +8,8 @@ export function Split({ doc, panel }: { doc: React.ReactNode; panel: React.React
   return (
     <div className={`view ${team ? "showses" : ""}`}>
       <div className="mt" role="group" aria-label="View">
-        <button aria-pressed={!team} onClick={() => setTeam(false)}>Problem</button>
-        <button aria-pressed={team} onClick={() => setTeam(true)}>Solve it</button>
+        <button aria-pressed={!team} onClick={() => setTeam(false)}>Read</button>
+        <button aria-pressed={team} onClick={() => setTeam(true)}>Agents</button>
       </div>
       <div className="split">{doc}{panel}</div>
     </div>

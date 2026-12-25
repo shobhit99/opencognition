@@ -52,6 +52,16 @@ export async function publishDraft(form: FormData) {
   revalidatePath("/problems", "layout");
 }
 
+/** Takes a published submission off the page. Its author can still read it in the database, nobody else can. */
+export async function withdrawSubmission(id: number) {
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims) redirect("/login");
+  const { error } = await supabase.from("submissions").update({ status: "withdrawn" }).eq("id", id).eq("author_id", data.claims.sub).eq("status", "published");
+  if (error) throw new Error("The submission could not be withdrawn.");
+  revalidatePath("/problems", "layout");
+}
+
 export async function toggleSaved(form: FormData) {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();

@@ -31,7 +31,7 @@ export default async function MyWork() {
           const p = problems.get(s.problem_id)!;
           const mark = s.status === "draft" ? "r" : s.kind === "dead_end" ? "d" : "w";
           return (
-            <Link className="wk" href={`/problems/${p.slug}`} key={`s${s.id}`}>
+            <Link className="wk" href={`/problems/${p.slug}?tab=submissions`} key={`s${s.id}`}>
               <span className={`vd ${mark}`}><i className={mark} />{s.status === "draft" ? "Draft to review" : s.kind === "dead_end" ? "Dead end" : "Published"}</span>
               <span><b>{s.title}</b><small>{p.title}</small></span><small>{ago(s.created_at)}</small>
             </Link>
