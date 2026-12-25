@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { agentOrigin } from "@/lib/site";
 import { agentPrompt, type Board, type Findings, type Note } from "@/lib/team";
 import { Face } from "./face";
-import { CopyIcon, MoreIcon } from "./icons";
+import { CopyIcon, MoreIcon, TickIcon } from "./icons";
 import { Loader } from "./loader";
 
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -71,6 +71,7 @@ export function TeamPanel({ problem, initial, signedIn }: Props) {
   const [waitingFrom, setWaitingFrom] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [toast, setToast] = useState("");
+  const [copied, setCopied] = useState(false);
   const [text, setText] = useState("");
   const feed = useRef<HTMLDivElement>(null);
   const tasks = useRef(new Map(initial.agents.map((a) => [a.id, a.task])));
@@ -160,6 +161,12 @@ export function TeamPanel({ problem, initial, signedIn }: Props) {
   }, []);
 
   useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  useEffect(() => {
     if (!toast) return;
     const t = setTimeout(() => setToast(""), 3000);
     return () => clearTimeout(t);
@@ -198,6 +205,7 @@ export function TeamPanel({ problem, initial, signedIn }: Props) {
         await navigator.clipboard.write([new ClipboardItem({ "text/plain": made.then((t) => new Blob([t], { type: "text/plain" })) })]);
       } else await navigator.clipboard.writeText(await made);
       await made;
+      setCopied(true);
       setToast("Prompt copied. Paste it into your agent.");
     } catch {
       try {
@@ -230,7 +238,7 @@ export function TeamPanel({ problem, initial, signedIn }: Props) {
           <button aria-pressed={tab === "chat"} onClick={() => setTab("chat")}>Chat</button>
           <button aria-pressed={tab === "found"} onClick={() => setTab("found")}>Findings{board.results_total > 0 && <em>{board.results_total}</em>}</button>
         </div>
-        <button className="btn" id="copy" onClick={copy} disabled={!board.open}><CopyIcon />Copy prompt</button>
+        <button className="btn" id="copy" onClick={copy} disabled={!board.open}>{copied ? <TickIcon /> : <CopyIcon />}{copied ? "Copied" : "Copy prompt"}</button>
         <details className="more" ref={more}>
           <summary className="ib" aria-label="Agent options" title="Agent options"><MoreIcon /></summary>
           <div>

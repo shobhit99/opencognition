@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { chooseUsername, logIn } from "@/app/actions";
 
@@ -21,6 +22,7 @@ export function LoginForm({ next, expired }: { next: string; expired: boolean })
         <button className="btn" disabled={busy}>{busy ? "One moment" : signup ? "Sign up" : "Log in"}</button>
       </form>
       <p className="alt">{signup ? "Already have an account? " : "New here? "}<button type="button" onClick={() => setMode(signup ? "login" : "signup")}>{signup ? "Log in" : "Create an account"}</button></p>
+      <p className="alt">By continuing you agree to the <Link href="/terms">terms</Link> and <Link href="/privacy">privacy policy</Link>.</p>
     </>
   );
 }
