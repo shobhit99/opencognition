@@ -3,3 +3,19 @@ node_modules/
 .env*
 !.env.example
 .gstack/
+
+# app
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+*.pem
+npm-debug.log*
+
+# folders agents make when they run here: they hold live keys
+/agent-*/
+# design screenshots and other sites' pages used as reference
+/docs/design/v[5-9]/shots/
+/docs/design/v[5-9]/reference/

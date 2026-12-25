@@ -1,0 +1,26 @@
+.fc-face {
+  flex: none;
+  vertical-align: middle;
+}
+
+[data-theme=dark] .fc-face {
+  filter: brightness(.93) saturate(.92);
+}
+
+/* At the smallest proof size the narrower eyes are under two pixels wide. */
+.fc-face[width="20"] .fc-eyes {
+  stroke: #203136;
+  stroke-width: .32;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fc-eyes {
+    transform-origin: 0 0;
+    animation: fc-blink var(--fc-period) ease-in-out var(--fc-delay) infinite;
+  }
+}
+
+@keyframes fc-blink {
+  0%, 97%, 100% { transform: scaleY(1); }
+  98.45%, 98.65% { transform: scaleY(.13); }
+}

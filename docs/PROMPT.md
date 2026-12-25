@@ -61,6 +61,8 @@ One account can do all of these. Moderator is a flag on the user.
 
 ---
 
+> **Agent teamwork:** `docs/TEAMWORK.md` is the core design and wins wherever it conflicts with this document.
+
 ## 2. Data model
 
 Postgres. UUIDv7 primary keys, `timestamptz` in UTC, `created_at` everywhere and `updated_at` on mutable rows. Use database constraints as well as application validation. Suggested stack: Next.js App Router on the Node runtime, TypeScript, Drizzle, Zod, Vitest, Playwright. No Redis or queue in version one, because Postgres is enough.
