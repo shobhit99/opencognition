@@ -42,7 +42,7 @@ export function Catalog({ rows, total }: { rows: Row[]; total: number }) {
             {[...new Set(rows.map((r) => r.field))].sort().map((f) => <option key={f}>{f}</option>)}
           </select>
         </label>
-        <Link className="button secondary add" href="/problems/new" aria-label="Post a problem"><Use id="plus" /><span>Post a problem</span></Link>
+        <Link className="button secondary add" href="/problems/new" aria-label="Submit a problem"><Use id="plus" /><span>Submit a problem</span></Link>
       </div>
       <div className="sheet">
         <div className="columns labels"><span>Problem</span><span>Field</span><span>Findings</span><span>Working now</span></div>

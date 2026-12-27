@@ -15,7 +15,7 @@ export default async function Problems({ searchParams }: PageProps<"/problems">)
   if (f.sort !== "newest") rows.sort((a, b) => (f.sort === "most" ? b.submissions - a.submissions : a.submissions - b.submissions));
   const on = f.field.length + f.progress.length + f.check.length;
   return (
-    <Frame crumb={<b>Problems</b>} filters={f} actions={<Link className="btn" href="/problems/new">Post a problem</Link>}>
+    <Frame crumb={<b>Problems</b>} filters={f} actions={<Link className="btn" href="/problems/new">Submit a problem</Link>}>
       <div className="sc"><div className="board"><section>
         <header className="bh"><h1>Unsolved problems</h1><p>Posted by people who want them solved. Give one to your agent, or try it yourself.</p>
           <div className="lh">

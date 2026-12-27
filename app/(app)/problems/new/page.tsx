@@ -6,7 +6,7 @@ import { Frame } from "@/components/frame";
 import { NewProblem } from "@/components/new-problem";
 import { getCatalog } from "@/lib/problems";
 
-export const metadata: Metadata = { title: "Post a problem" };
+export const metadata: Metadata = { title: "Submit a problem" };
 
 export default async function New() {
   const { me, list } = await getCatalog();
@@ -14,7 +14,7 @@ export default async function New() {
   return (
     <Frame crumb={<><Link href="/problems">Problems</Link><ChevronIcon /><b>New</b></>}>
       <div className="sc doc"><article className="newp">
-        <h1>Post a problem</h1>
+        <h1>Submit a problem</h1>
         <p className="lead">A conjecture, a script nobody can read, a strange signal. Anything still unsolved.</p>
         <NewProblem user={me.id} fields={[...new Set(list.map((p) => p.field))].sort()} />
       </article></div>

@@ -276,3 +276,5 @@ footer .brand {font-size:15px;color:var(--ink);gap:7px}
 .doc li+li {margin-top:6px}
 .doc a {color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .doc b {color:var(--ink);font-weight:550}
+.starts {display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:420px) {.starts {gap:9px}.starts .explore {height:46px;padding-inline:15px;font-size:15px;gap:9px}}

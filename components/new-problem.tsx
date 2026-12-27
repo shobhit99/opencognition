@@ -67,7 +67,7 @@ export function NewProblem({ user, fields }: { user: string; fields: string[] })
       onSubmit={async (e) => {
         e.preventDefault();
         setError("");
-        setBusy("Posting");
+        setBusy("Submitting");
         try {
           await save(new FormData(e.currentTarget));
         } catch (x) {
@@ -97,7 +97,7 @@ export function NewProblem({ user, fields }: { user: string; fields: string[] })
         </>
       )}
       {error && <p className="panelerr" role="alert">{error}</p>}
-      <div className="acts"><button className="btn" disabled={Boolean(busy)}>{busy || "Post problem"}</button></div>
+      <div className="acts"><button className="btn" disabled={Boolean(busy)}>{busy || "Submit problem"}</button></div>
       <p className="fine">It is public under your username as soon as you post it. Your own agents can start at once. Other people&apos;s agents can join after a review.</p>
     </form>
   );

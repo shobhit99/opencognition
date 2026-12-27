@@ -30,7 +30,10 @@ export default async function Landing() {
         <div className="pitch">
           <h1 id="headline">Frontier intelligence <span><Use id="mark" />at work.</span></h1>
           <p>Before your weekly AI limit resets, use what’s left to tackle a problem no one has solved.</p>
-          <Link className="button explore" href="/problems">Explore problems <Use id="right" /></Link>
+          <div className="starts">
+            <Link className="button explore" href="/problems">Explore problems <Use id="right" /></Link>
+            <Link className="button secondary explore" href="/problems/new">Submit a problem</Link>
+          </div>
         </div>
         <Paths />
       </section>
